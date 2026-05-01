@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Mother's Day</title>
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Great+Vibes&family=Lora&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background-color: #fdf6e3;
+    overflow-x: hidden;
+  }
+
+  /* ✨ Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 0.7; }
+    50% { transform: translateY(-20px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 0.7; }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .fade-in { animation: fadeIn 1s ease forwards; }
+  .fade-in-delay-1 { animation: fadeIn 1s ease 0.3s forwards; opacity: 0; }
+  .fade-in-delay-2 { animation: fadeIn 1s ease 0.6s forwards; opacity: 0; }
+  .fade-in-delay-3 { animation: fadeIn 1s ease 0.9s forwards; opacity: 0; }
+
+  /* 💖 Floating hearts */
+  .heart {
+    position: absolute;
+    color: #c0392b;
+    font-size: 18px;
+    animation: float 4s ease-in-out infinite;
+    opacity: 0.6;
+  }
+
+  /* 💿 Vinyl */
+  .vinyl {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #111 40%, #000 100%);
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  }
+
+  .vinyl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+      circle,
+      rgba(255,255,255,0.03) 0px,
+      rgba(255,255,255,0.03) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+  }
+
+  .label {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #8b1a1a;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .spin {
+    animation: spin 3s linear infinite;
+  }
+
+  .vintage-border {
+    border: 3px double #8b1a1a;
+    box-shadow: inset 0 0 0 8px #fdf6e3, inset 0 0 0 10px #8b1a1a;
+  }
+
+</style>
+</head>
+
+<body>
+
+<!-- 💖 floating hearts -->
+<div class="heart" style="top:10%; left:10%;">✿</div>
+<div class="heart" style="top:20%; right:15%; animation-delay:1s;">♥</div>
+<div class="heart" style="bottom:15%; left:20%; animation-delay:2s;">✿</div>
+<div class="heart" style="bottom:10%; right:10%; animation-delay:3s;">♥</div>
+
+<!-- 🎀 Top border -->
+<div class="w-full h-3" style="background: linear-gradient(90deg,#8b1a1a,#c0392b,#8b1a1a);"></div>
+
+<div class="max-w-4xl mx-auto px-6 py-12">
+
+<h1 class="text-center fade-in" style="font-family:'Great Vibes'; color:#8b1a1a; font-size:3.5rem;">
+  Happy Mother's Day
+</h1>
+
+<p class="text-center fade-in-delay-1 mb-8" style="font-family:'Playfair Display'; color:#c0392b;">
+  ~ To My Wonderful Mom ~
+</p>
+
+<!-- Layout -->
+<div class="flex flex-col md:flex-row items-center justify-center gap-10">
+
+  <!-- 📸 Photo -->
+  <div class="vintage-border rounded-sm p-6 bg-[#fffef9] fade-in-delay-2">
+    <div class="aspect-[4/5] w-64 overflow-hidden rounded-sm">
+      <img src="photo.jpeg" class="w-full h-full object-cover">
+    </div>
+    <p class="text-center mt-4 italic" style="font-family:'Playfair Display'; color:#8b1a1a;">
+      ✿ A treasured memory ✿
+    </p>
+  </div>
+
+  <!-- 💿 Vinyl -->
+  <div class="flex flex-col items-center fade-in-delay-2">
+    <div id="vinyl" class="vinyl">
+      <div class="label"></div>
+    </div>
+
+    <p class="mt-4 text-center" style="font-family:'Lora'; color:#4a2c2a;">
+      <span class="italic">Let It Be</span><br>
+      — The Beatles
+    </p>
+  </div>
+
+</div>
+
+<!-- 💌 Message -->
+<div class="text-center fade-in-delay-3 max-w-md mx-auto mt-10">
+  <p style="font-family:'Lora'; color:#4a2c2a; font-size:1.15rem;">
+    Thank you for every sacrifice, every hug, and every moment you've given me.
+    You are the heart of our family, and I am so grateful to call you my mom.
+  </p>
+</div>
+
+<!-- ✍️ Signature -->
+<div class="text-center fade-in-delay-3 mt-6">
+  <p style="font-family:'Great Vibes'; color:#8b1a1a; font-size:2rem;">
+    With all my love
+  </p>
+</div>
+
+</div>
+
+<!-- 🎀 Bottom border -->
+<div class="w-full h-3" style="background: linear-gradient(90deg,#8b1a1a,#c0392b,#8b1a1a);"></div>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎶 Crackle -->
+<audio id="crackle" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b9c9b.mp3">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+const crackle = document.getElementById("crackle");
+const vinyl = document.getElementById("vinyl");
+
+music.volume = 0.65;
+crackle.volume = 0.08;
+
+function start() {
+  music.play();
+  crackle.play();
+  vinyl.classList.add("spin");
+}
+
+window.addEventListener("load", () => {
+  start().catch(()=>{});
+});
+
+document.addEventListener("click", () => {
+  start();
+});
+</script>
+
+</body>
+</html>
